@@ -1,5 +1,19 @@
 # OpenMagicKeyboardWin
 
+## 想直接使用？下载 OpenMagic Lite
+
+**[下载 Windows x64 压缩包 · Lite 0.1.0 预览版](https://github.com/hhkb-ai/OpenMagicKeyboardWin/releases/download/lite-v0.1.0-preview.1/OpenMagicLite-0.1.0-preview.1-win-x64.zip)**　[使用说明与兼容性](src/OpenMagicKeyboard.Lite/README.md)　[版本说明和 SHA-256](https://github.com/hhkb-ai/OpenMagicKeyboardWin/releases/tag/lite-v0.1.0-preview.1)
+
+苹果妙控键盘 A2450 的地球键可用作 Ctrl，顶排控制亮度和媒体。需要 [USBPcap](https://desowin.org/usbpcap/) 和管理员权限。USB 请直连，蓝牙目前只适配 Intel 8087:0032。启用蓝牙会在内存中处理适配器数据片段。请先阅读使用说明。
+
+1. 完整解压，双击 **OpenMagicLite.exe** 试用，右下角托盘可暂停、重连或退出。
+2. 试用正常后，先退出托盘，再双击 **Install.cmd** 设置登录自启。退出后可用 **Uninstall.cmd** 卸载。
+3. 请下载上方 ZIP，GitHub 的 Source code 压缩包只供开发者使用。
+
+Lite 是独立的用户态工具，无需安装下方实验内核驱动。请勿同时运行两个版本。
+
+## Kernel driver research
+
 OpenMagicKeyboardWin is an independent open-source Windows utility and driver research project for Apple Magic Keyboard.
 
 The first target device is **Apple Magic Keyboard A2450**. The current core goal is **Fn ↔ Left Ctrl behavior** on Windows 10/11.
