@@ -4,7 +4,7 @@ OpenMagicKeyboardWin is an independent open-source Windows utility and driver re
 
 The first target device is **Apple Magic Keyboard A2450**. The current core goal is **Fn ↔ Left Ctrl behavior** on Windows 10/11.
 
-> **Current stage:** MVP-A Pre-VM hardening completed. The driver targets **USB mode only** (`VID_05AC&PID_029C`). The `.sys` is unsigned, not installed, not loaded, not production ready. Bluetooth support is a future goal (MVP-D).
+> **Experimental A2450 driver** · [USB and Bluetooth design, build and test status](docs/a2450-dual.md). Unsigned source preview. Neither transport has passed kernel testing. Do not install on a daily-use PC.
 
 ## Goals
 
@@ -15,7 +15,7 @@ The first target device is **Apple Magic Keyboard A2450**. The current core goal
 - Add a tray app for connection status, battery status, and configuration.
 - Keep the project independent from proprietary commercial software.
 
-**Note:** The current driver implementation targets USB mode only. Bluetooth support (MVP-D) is a separate future phase that requires additional HID report analysis.
+The original USB milestones below are historical. This branch also targets the Bluetooth keyboard collection.
 
 ## Non-goals
 

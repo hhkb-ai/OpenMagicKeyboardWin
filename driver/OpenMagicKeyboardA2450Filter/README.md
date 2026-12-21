@@ -4,7 +4,7 @@ Apple Magic Keyboard A2450 的 HID Filter Driver。
 
 ## 当前状态
 
-**MVP-A 最小 HID 拦截已实现**。Filter.c 包含真实的 `EvtIoInternalDeviceControl` 和 completion routine，拦截 `IOCTL_HID_READ_REPORT` 并在 completion 中调用 `A2450TransformKeyboardReport` 原地修改报告。WDK 编译通过（Debug + Release，0 警告 0 错误），产物为未签名 .sys。**不可安装，不可绑定真实设备。**
+当前分支是 [USB / 蓝牙共用过滤驱动实验版](../../docs/a2450-dual.md)，未签名，未经内核实测。以下旧构建记录仅供参考。
 
 ## HID Collection 总览（真实设备验证）
 
@@ -25,8 +25,8 @@ Apple Magic Keyboard A2450 的 HID Filter Driver。
 | FnLayer + ↓ → PageDown | ✅ 实现 |
 | FnLayer + ← → Home | ✅ 实现 |
 | FnLayer + → → End | ✅ 实现 |
-| F7~F12 媒体键 | ❌ MVP-B |
-| 蓝牙模式 | ❌ MVP-D |
+| F1–F12 | 已实现 VHF 和组合键转换，待实测 |
+| 蓝牙模式 | 已匹配硬件 ID 和描述符，待实测 |
 
 ## 文件说明
 
@@ -38,7 +38,7 @@ Apple Magic Keyboard A2450 的 HID Filter Driver。
 | `Driver.c` | KMDF DriverEntry 和 DeviceAdd（真实实现） |
 | `Device.c` | 设备上下文定义 |
 | `Device.h` | 设备上下文结构和访问宏 |
-| `Filter.c` | HID IOCTL 拦截（EvtIoInternalDeviceControl + completion routine） |
+| Filter.c | 键盘集合读取完成回调和 VHF 消费者控制报告 |
 | `FnCtrlStateMachine.md` | 状态机设计、伪代码、边界情况、测试用例 |
 | `OpenMagicKeyboardA2450Filter.inf.template` | INF 设计模板（不可安装） |
 | `OpenMagicKeyboardA2450Filter.vcxproj` | WDK/KMDF 编译项目 |

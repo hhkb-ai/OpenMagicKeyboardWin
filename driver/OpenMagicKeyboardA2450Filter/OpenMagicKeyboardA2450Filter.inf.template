@@ -1,79 +1,65 @@
-; ========================================================================
-; DO NOT INSTALL.
-; This is a design template only.
-; Do not use pnputil.
-; Do not bind this to real hardware yet.
-; Do not run on production machines.
-; ========================================================================
-;
-; OpenMagicKeyboardA2450Filter — INF Template
-;
-; This file documents the intended INF structure for the A2450 HID filter
-; driver. It is NOT a working installer.
-;
-; Before this can be used:
-;   1. The .sys must be properly signed (EV code signing + Microsoft portal)
-;   2. Test signing must be enabled (development only)
-;   3. A recovery plan must be in place (see docs/driver-build-and-test-safety.md)
-;   4. A spare keyboard must be available in case of failure
-;
-; Target device: Apple Magic Keyboard A2450
-;   USB: VID_05AC&PID_029C&MI_01
-;   Bluetooth: BTHENUM\{00001124-...}_VID&0001004C_PID&029C
-;
-; Driver stack position:
-;   kbdhid.sys (HID keyboard miniport)
-;       ↓
-;   OpenMagicKeyboardA2450Filter.sys  ← this filter
-;       ↓
-;   hidusb.sys (HID USB miniport)
-
+; VM research template only. No signed catalog or production qualification.
 [Version]
 Signature="$WINDOWS NT$"
-Class=HIDClass
-ClassGuid={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
-Provider=%ManufacturerName%
-DriverVer=06/09/2026,0.0.1.0
+Class=Keyboard
+ClassGuid={4D36E96B-E325-11CE-BFC1-08002BE10318}
+Provider=%Vendor%
+DriverVer=12/21/2026,0.1.0.0
 CatalogFile=OpenMagicKeyboardA2450Filter.cat
 PnpLockdown=1
 
 [Manufacturer]
-%ManufacturerName%=Standard,NTamd64
+%Vendor%=Models,NTamd64.10.0...19041
 
-[Standard.NTamd64]
-; USB mode: A2450 with MI_01 (keyboard interface)
-%DeviceName%=Install, USB\VID_05AC&PID_029C&MI_01
-; Bluetooth mode (placeholder — needs real hardware ID)
-; %DeviceName%=Install, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004C_PID&029C
+[Models.NTamd64.10.0...19041]
+%USB%=Filter,HID\VID_05AC&PID_029C&MI_01&Col01
+%BT%=Filter,HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029c&Col01
 
-[Install.NT]
-Include=input.inf
-Needs=HID_Inst.NT
+[Filter.NT]
+Include=keyboard.inf
+Needs=HID_Keyboard_Inst.NT
+CopyFiles=Files
 
-[Install.NT.HW]
-AddReg=Filter_AddReg
+[Filter.NT.HW]
+Include=keyboard.inf
+Needs=HID_Keyboard_Inst.NT.HW
+AddReg=DeviceFilters
 
-[Filter_AddReg]
-; This registers our driver as a lower filter for the HID device.
-; The driver will sit below kbdhid.sys and above hidusb.sys.
-HKR,,LowerFilters,0x00010008,"OpenMagicKeyboardA2450Filter"
+[DeviceFilters]
+HKR,,LowerFilters,0x00010008,"vhf","OpenMagicKeyboardA2450Filter"
 
-[Install.NT.Services]
-Include=input.inf
-Needs=HID_Inst.NT.Services
-AddService=OpenMagicKeyboardA2450Filter,,Filter_Service_Inst
+[Filter.NT.Services]
+Include=keyboard.inf
+Needs=HID_Keyboard_Inst.NT.Services
+AddService=OpenMagicKeyboardA2450Filter,0,Service
 
-[Filter_Service_Inst]
-DisplayName=%ServiceName%
-ServiceType=1          ; SERVICE_KERNEL_DRIVER
-StartType=3            ; SERVICE_DEMAND_START (loaded when needed)
-ErrorControl=1         ; SERVICE_ERROR_NORMAL
-ServiceBinary=%12%\OpenMagicKeyboardA2450Filter.sys
+[Service]
+DisplayName=%Name%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\OpenMagicKeyboardA2450Filter.sys
+
+[Filter.NT.Wdf]
+KmdfService=OpenMagicKeyboardA2450Filter,Wdf
+
+[Wdf]
+KmdfLibraryVersion=1.15
 
 [DestinationDirs]
-DefaultDestDir=12      ; %windir%\system32\drivers
+Files=13
+
+[Files]
+OpenMagicKeyboardA2450Filter.sys
+
+[SourceDisksNames]
+1=%Name%,,,
+
+[SourceDisksFiles]
+OpenMagicKeyboardA2450Filter.sys=1
 
 [Strings]
-ManufacturerName="OpenMagicKeyboardWin"
-DeviceName="Apple Magic Keyboard A2450 Fn/Ctrl Filter"
-ServiceName="OpenMagicKeyboardA2450Filter"
+Vendor="OpenMagicKeyboardWin"
+Name="A2450 experimental keyboard filter"
+USB="A2450 USB keyboard (experimental)"
+BT="A2450 Bluetooth keyboard (experimental)"
