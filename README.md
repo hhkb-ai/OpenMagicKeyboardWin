@@ -4,6 +4,10 @@
 
 **[下载 Windows x64 压缩包 · Lite 0.1.0 预览版](https://github.com/hhkb-ai/OpenMagicKeyboardWin/releases/download/lite-v0.1.0-preview.1/OpenMagicLite-0.1.0-preview.1-win-x64.zip)**　[使用说明与兼容性](src/OpenMagicKeyboard.Lite/README.md)　[版本说明和 SHA-256](https://github.com/hhkb-ai/OpenMagicKeyboardWin/releases/tag/lite-v0.1.0-preview.1)
 
+**[新手步骤与 AI 安装指南](src/OpenMagicKeyboard.Lite/INSTALL.zh-CN.md)** · 可以把这段话直接交给 AI
+
+> 请按本仓库 OpenMagic Lite 的 INSTALL.zh-CN.md 帮我安装。检查设备与 USBPcap，下载并核验 Release 的 win-x64 ZIP，先用地球键 Fn+C、Fn+V 验收，再按我的授权决定是否自启。不要安装实验内核驱动。
+
 苹果妙控键盘 A2450 的地球键可用作 Ctrl，顶排控制亮度和媒体。需要 [USBPcap](https://desowin.org/usbpcap/) 和管理员权限。USB 请直连，蓝牙目前只适配 Intel 8087:0032。启用蓝牙会在内存中处理适配器数据片段。请先阅读使用说明。
 
 1. 完整解压，双击 **OpenMagicLite.exe** 试用，右下角托盘可暂停、重连或退出。
