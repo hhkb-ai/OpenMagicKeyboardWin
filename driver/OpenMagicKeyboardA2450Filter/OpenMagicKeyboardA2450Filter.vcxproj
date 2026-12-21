@@ -127,7 +127,7 @@
     </ClCompile>
     <Link>
       <OutputFile>$(OutDir)$(TargetName).sys</OutputFile>
-      <AdditionalDependencies>ntoskrnl.lib;hal.lib;wmilib.lib;wdmsec.lib;wdfldr.lib;wdfdriverentry.lib;$(KernelBufferOverflowLib)</AdditionalDependencies>
+      <AdditionalDependencies>ntoskrnl.lib;hal.lib;wmilib.lib;wdmsec.lib;vhfkm.lib;wdfldr.lib;wdfdriverentry.lib;$(KernelBufferOverflowLib)</AdditionalDependencies>
       <AdditionalLibraryDirectories>
         $(WDKContentRoot)Lib\$(WDKBuildFolder)\km\x64;
         $(WDKContentRoot)Lib\wdf\kmdf\x64\$(KMDF_VERSION_MAJOR).$(KMDF_VERSION_MINOR);
@@ -166,7 +166,7 @@
     </ClCompile>
     <Link>
       <OutputFile>$(OutDir)$(TargetName).sys</OutputFile>
-      <AdditionalDependencies>ntoskrnl.lib;hal.lib;wmilib.lib;wdmsec.lib;wdfldr.lib;wdfdriverentry.lib;$(KernelBufferOverflowLib)</AdditionalDependencies>
+      <AdditionalDependencies>ntoskrnl.lib;hal.lib;wmilib.lib;wdmsec.lib;vhfkm.lib;wdfldr.lib;wdfdriverentry.lib;$(KernelBufferOverflowLib)</AdditionalDependencies>
       <AdditionalLibraryDirectories>
         $(WDKContentRoot)Lib\$(WDKBuildFolder)\km\x64;
         $(WDKContentRoot)Lib\wdf\kmdf\x64\$(KMDF_VERSION_MAJOR).$(KMDF_VERSION_MINOR);

@@ -18,6 +18,7 @@
  */
 typedef struct _A2450_TRANSFORM_STATE
 {
+    USHORT HeldRow, StandardRow;
     BOOLEAN SwapEnabled;        /* Master switch for Fn/Ctrl swap */
     BOOLEAN ClearAppleFnByte;   /* Whether to zero out Byte 9 */
     BOOLEAN EnableFnLayer;      /* Whether FnLayer remapping is active */
@@ -63,3 +64,5 @@ A2450TransformKeyboardReport(
  */
 UCHAR
 A2450RemapFnLayerKey(_In_ UCHAR Usage);
+
+UCHAR A2450TopRow(UCHAR *report, PA2450_TRANSFORM_STATE state);

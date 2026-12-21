@@ -78,5 +78,5 @@
 __forceinline BOOLEAN
 A2450IsKeyboardReport(_In_reads_(Length) const UCHAR* Report, _In_ size_t Length)
 {
-    return (Length >= A2450_REPORT_LENGTH) && (Report[0] == A2450_REPORT_ID);
+    return (Length == A2450_REPORT_LENGTH) && (Report[0] == A2450_REPORT_ID);
 }

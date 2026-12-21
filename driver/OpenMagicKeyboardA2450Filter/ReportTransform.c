@@ -39,7 +39,7 @@ A2450TransformKeyboardReport(
     BOOLEAN modified = FALSE;
 
     /* Validate input */
-    if (ReportLength < A2450_REPORT_LENGTH)
+    if (ReportLength != A2450_REPORT_LENGTH)
     {
         return FALSE;
     }
@@ -157,21 +157,34 @@ A2450RemapFnLayerKey(_In_ UCHAR Usage)
     case A2450_USAGE_RIGHT:     return A2450_USAGE_END;
     default:                    return Usage;
     }
+}
 
-    /*
-     * F7-F12 media keys need Consumer Control Usage Page 0x0C.
-     * Standard keyboard reports (Usage Page 0x07) cannot output media keys.
-     * This belongs to MVP-B and requires either:
-     *   - Synthesizing a Consumer Control Input Report for COL02
-     *   - A virtual HID device that exposes Consumer Control
-     *
-     * Do not send Output Reports to the physical COL02 device.
-     *
-     * F7  (0x40) → Previous Track
-     * F8  (0x41) → Play/Pause
-     * F9  (0x42) → Next Track
-     * F10 (0x43) → Mute
-     * F11 (0x44) → Volume Down
-     * F12 (0x45) → Volume Up
-     */
+// Match the mode at key-down until that F key is released. Only synthesize
+// shell shortcuts for a lone, unmodified key, never Win + unrelated text.
+UCHAR A2450TopRow(UCHAR *r, PA2450_TRANSFORM_STATE state)
+{
+    static const UCHAR media[12] = {1,2,0,0,0,0,4,8,16,32,64,128};
+    static const UCHAR shortcuts[4] = {0x2b,0x16,0x0b,0x11}; // Tab, S, H, N
+    USHORT now = 0;
+    UCHAR bits = 0;
+    int count = 0;
+    for (int i=3; i<=8; ++i) {
+        if (r[i]) ++count;
+        if (r[i]>=0x3a && r[i]<=0x45) now |= (USHORT)(1u << (r[i]-0x3a));
+    }
+    state->StandardRow &= now;
+    if (state->FnLayerActive) state->StandardRow |= now & ~state->HeldRow;
+    state->HeldRow = now;
+    for (int i=3; i<=8; ++i) {
+        int k = r[i]-0x3a;
+        if (k<0 || k>=12 || (state->StandardRow & (1u<<k))) continue;
+        if (media[k]) {
+            bits |= media[k];
+            r[i] = 0;
+        } else if (count==1 && !r[1]) {
+            r[1] = 8;
+            r[i] = shortcuts[k-2];
+        }
+    }
+    return bits;
 }
